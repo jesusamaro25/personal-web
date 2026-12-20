@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/photo.jpg';
+import Base from '../layouts/Base.astro';
+import { profile, projects, experience, skills, education } from '../data/profile';
+
+const nav = ['Work', 'Experience', 'Skills', 'Contact'];
+const colors = ['bg-tomato text-ink', 'bg-mustard text-ink', 'bg-mint text-white', 'bg-pink text-ink'];
+const wrap = 'mx-auto max-w-5xl px-6';
+const title = 'font-display text-5xl font-extrabold tracking-tight sm:text-7xl';
+---
+
+<Base title={`${profile.name} — ${profile.role}`} description={profile.summary}>
+  <div class="bg-cobalt text-paper">
+    <header class={`${wrap} flex flex-wrap items-center justify-between gap-4 py-6`}>
+      <a href="/" class="text-xl font-extrabold">{profile.name}<span class="text-mustard">.</span></a>
+      <nav aria-label="Main">
+        <ul class="flex gap-5 font-semibold">
+          {nav.map((item) => (
+            <li><a class="decoration-mustard decoration-4 underline-offset-4 hover:underline" href={`#${item.toLowerCase()}`}>{item}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <div class={`${wrap} grid items-end gap-10 pt-12 pb-20 md:grid-cols-[1fr_auto]`}>
+      <div>
+        <p class="text-xl font-semibold text-mustard">{profile.role}, computer engineer</p>
+        <h1 class="mt-4 font-display text-6xl leading-[0.95] font-extrabold tracking-tight sm:text-8xl">
+          I build apps for <span class="text-pink">web</span> and <span class="text-mustard">mobile</span>.
+        </h1>
+        <p class="mt-8 max-w-xl text-lg">{profile.summary}</p>
+        <ul class="mt-8 flex flex-wrap gap-4 font-bold">
+          <li><a class="inline-block bg-mustard px-6 py-3 text-ink shadow-[6px_6px_0_var(--color-ink)] transition-transform hover:-translate-y-1" href={`mailto:${profile.email}`}>Email me</a></li>
+          {profile.links.map((link) => (
+            <li><a class="inline-block border-2 border-paper px-6 py-2.5 hover:bg-paper hover:text-cobalt" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="h-80 w-64 shrink-0 rotate-3 justify-self-center overflow-hidden rounded-t-full border-4 border-ink bg-ink shadow-[12px_12px_0_var(--color-mustard)]">
+        <Image src={photo} alt="Portrait of Jesús Amaro" width={512} class="size-full object-cover object-top" loading="eager" />
+      </div>
+    </div>
+  </div>
+
+  <p class="bg-ink px-6 py-4 text-center text-lg font-bold text-paper">
+    <span>Off the clock: getting into cattle ranching 🐄</span>
+  </p>
+
+  <main>
+    <section id="work" class={`${wrap} py-20`}>
+      <h2 class={title}>Things I’ve built</h2>
+      <ul class="mt-12 space-y-6">
+        {projects.map((project, i) => (
+          <li class={`grid gap-4 border-4 border-ink p-7 shadow-[8px_8px_0_var(--color-ink)] md:grid-cols-[1fr_1.2fr] md:gap-10 md:p-10 ${colors[i % colors.length]}`}>
+            <div>
+              <p class="font-semibold">{project.kind}</p>
+              <h3 class="mt-1 font-display text-4xl leading-none font-extrabold">{project.name}</h3>
+            </div>
+            <div>
+              <p class="text-lg">{project.description}</p>
+              <p class="mt-4 font-bold">{project.stack.join(' / ')}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="experience" class={`${wrap} pb-20`}>
+      <h2 class={title}>Where I’ve been</h2>
+      <ol class="mt-12 border-t-4 border-ink">
+        {experience.map((job) => (
+          <li class="grid gap-2 border-b-2 border-ink py-6 md:grid-cols-[14rem_1fr] md:gap-8">
+            <p class="font-bold text-cobalt">{job.period}</p>
+            <div>
+              <h3 class="text-2xl leading-tight font-extrabold">{job.company}</h3>
+              <p class="font-semibold">{job.role}</p>
+              <p class="mt-2">{job.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 font-semibold">{education.degree}, {education.school}.</p>
+    </section>
+
+    <section id="skills" class="bg-mustard py-20">
+      <div class={wrap}>
+        <h2 class={title}>My toolbox</h2>
+        <dl class="mt-12 grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+          {skills.map(({ group, items }) => (
+            <div class="border-t-4 border-ink pt-4">
+              <dt class="text-lg font-bold">{group}</dt>
+              <dd class="mt-3">
+                <ul class="text-3xl leading-snug font-extrabold">
+                  {items.map((item) => <li>{item}</li>)}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-tomato py-24">
+      <div class={wrap}>
+        <h2 class={title}>Say hi!</h2>
+        <p class="mt-6 max-w-xl text-xl font-semibold">A project, a question or a good game recommendation: my inbox is open.</p>
+        <a class="mt-8 inline-block text-2xl font-extrabold break-all underline decoration-4 underline-offset-8 hover:text-paper sm:text-4xl" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <p class="mt-10">
+          <a class="inline-block bg-ink px-6 py-3 font-bold text-paper shadow-[6px_6px_0_var(--color-mustard)] transition-transform hover:-translate-y-1" href="/Jesus-Amaro-CV.pdf" download>Download CV (PDF)</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink py-8 font-semibold text-paper">
+    <p class={wrap}>© {new Date().getFullYear()} {profile.name}</p>
+  </footer>
+</Base>

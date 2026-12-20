@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+
+  --color-paper: #fff4e0;
+  --color-ink: #1b1530;
+  --color-cobalt: #2b35d8;
+  --color-tomato: #ff5a36;
+  --color-mustard: #ffc53d;
+  --color-mint: #0b7556;
+  --color-pink: #ffa8c5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::selection {
+  background: var(--color-mustard);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
