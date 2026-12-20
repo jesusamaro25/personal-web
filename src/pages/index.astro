@@ -4,13 +4,29 @@ import photo from '../assets/photo.jpg';
 import Base from '../layouts/Base.astro';
 import { profile, projects, experience, skills, education } from '../data/profile';
 
+const pageTitle = `${profile.name}, ${profile.role} (React, Node.js, React Native)`;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: 'Jesus Amaro',
+  jobTitle: profile.role,
+  description: profile.summary,
+  url: Astro.site?.href,
+  image: new URL('/og.png', Astro.site).href,
+  email: `mailto:${profile.email}`,
+  sameAs: profile.links.map((link) => link.href),
+  knowsAbout: skills.flatMap((group) => group.items),
+};
+
 const nav = ['Work', 'Experience', 'Skills', 'Contact'];
 const colors = ['bg-tomato text-ink', 'bg-mustard text-ink', 'bg-mint text-white', 'bg-pink text-ink'];
 const wrap = 'mx-auto max-w-5xl px-6';
 const title = 'font-display text-5xl font-extrabold tracking-tight sm:text-7xl';
 ---
 
-<Base title={`${profile.name} — ${profile.role}`} description={profile.summary}>
+<Base title={pageTitle} description={profile.summary}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
   <div class="bg-cobalt text-paper">
     <header class={`${wrap} flex flex-wrap items-center justify-between gap-4 py-6`}>
       <a href="/" class="text-xl font-extrabold">{profile.name}<span class="text-mustard">.</span></a>
